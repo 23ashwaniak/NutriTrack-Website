@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contact - NutriTrack</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <link rel="stylesheet" href="css/main.css" />
+        <link rel="stylesheet" href="css/landing.css" />
+        <style>
+      .contact-section {
+        padding: 150px 5% 100px;
+        background: var(--light);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        max-width: 900px;
+        margin: 3rem auto 0;
+      }
+      .contact-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: var(--box-shadow);
+      }
+      .info-item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .info-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+      @media (max-width: 768px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    </head>
+    <body>
+        <nav id="navbar">
+            <div class="nav-container">
+                <div class="logo">🥗 NutriTrack</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="nav-cta">Get
+                            Started</a></li>
+                </ul>
+                <div class="burger" id="burger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="contact-section">
+            <div class="container text-center">
+                <h1>Get in Touch</h1>
+                <p>We'd love to hear from you</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h2 style="margin-bottom: 1.5rem">Contact Information</h2>
+                    <div class="info-item">
+                        <div class="info-icon"><i
+                                class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>
+                                <a
+                                    href="/cdn-cgi/l/email-protection"
+                                    class="__cf_email__"
+                                    data-cfemail="eb989e9b9b84999fab859e9f99829f998a8880c5888486">[email&#160;protected]</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i
+                                class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i
+                                class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Health Street<br />Wellness City, WL
+                                12345</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h2 style="margin-bottom: 1.5rem">Send Message</h2>
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                required
+                                placeholder="Your name" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input
+                                type="email"
+                                class="form-control"
+                                required
+                                placeholder="you@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                required
+                                placeholder="Your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%">
+                            Send
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>🥗 NutriTrack</h3>
+                    <p>Nutrition companion</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Pages</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Account</h3>
+                    <ul class="footer-links">
+                        <li><a href="signup.html">Sign Up</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NutriTrack. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script
+            data-cfasync="false"
+            src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+        <script src="js/common.js"></script>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - NutriTrack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="auth-logo">🥗</div>
+            <h1>Start Your Journey</h1>
+            <p>Create your free account</p>
+        </div>
+        <div id="errorMessage" class="error-message"></div>
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" id="firstName" class="form-control" required placeholder="John">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" id="lastName" class="form-control" required placeholder="Doe">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <div class="password-field">
+                    <input type="password" id="password" class="form-control" required placeholder="At least 6 characters">
+                    <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Daily Calorie Goal</label>
+                <input type="number" id="calories" class="form-control" value="2000" required>
+            </div>
+            <button type="submit" id="submitBtn" class="btn btn-primary auth-submit">Create Account</button>
+        </form>
+        <div class="auth-divider"><span>Already have an account?</span></div>
+        <div class="auth-links">
+            <p><a href="login.html">Login instead</a></p>
+            <p><a href="index.html">Back to Home</a></p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        redirectIfLoggedIn();
+        async function handleSignup(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.classList.remove('show');
+            
+            const userData = {
+                name: `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`,
+                calories: parseInt(document.getElementById('calories').value) || 2000,
+                protein: 150,
+                carbs: 200,
+                fats: 67
+            };
+            
+            setLoadingState(submitBtn, true);
+            
+            try {
+                await signup(document.getElementById('email').value, document.getElementById('password').value, userData);
+                showMessage('Account created!', 'success');
+                setTimeout(() => window.location.href = 'dashboard.html', 1000);
+            } catch (error) {
+                errorDiv.textContent = getAuthErrorMessage(error.code);
+                errorDiv.classList.add('show');
+                setLoadingState(submitBtn, false);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NutriTrack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .modal-close { cursor: pointer; font-size: 1.5rem; color: var(--gray-500); }
+        .goals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+        .goal-input-group { display: flex; flex-direction: column; }
+        .goal-input-group label { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 0.5rem; font-weight: 500; }
+        .goal-input-group input { padding: 0.75rem; border: 2px solid var(--gray-300); border-radius: 8px; font-size: 1rem; }
+        .goal-input-group input:focus { border-color: var(--primary); outline: none; }
+        @media (max-width: 576px) { .goals-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="dashboard-page">
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">🥗 NutriTrack</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" onclick="logout(); return false;" class="btn btn-danger" style="padding: 0.5rem 1.5rem;">Logout</a></li>
+            </ul>
+            <div class="burger" id="burger"><div></div><div></div><div></div></div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>My Dashboard</h1>
+                <p id="userName">Loading...</p>
+            </div>
+            <button onclick="openGoalsModal()" class="btn btn-primary">
+                <i class="fas fa-cog"></i> Set Goals
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card-dash">
+                <div class="stat-label">Calories</div>
+                <div class="stat-value" id="totalCalories">0</div>
+                <div class="stat-goal">Goal: <span id="calorieGoal">2000</span> cal</div>
+                <div class="progress-bar"><div class="progress-fill" id="calorieProgress"></div></div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-label">Protein</div>
+                <div class="stat-value"><span id="totalProtein">0</span>g</div>
+                <div class="stat-goal">Goal: <span id="proteinGoal">150</span>g</div>
+                <div class="progress-bar"><div class="progress-fill" id="proteinProgress"></div></div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-label">Carbs</div>
+                <div class="stat-value"><span id="totalCarbs">0</span>g</div>
+                <div class="stat-goal">Goal: <span id="carbsGoal">200</span>g</div>
+                <div class="progress-bar"><div class="progress-fill" id="carbsProgress"></div></div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-label">Fats</div>
+                <div class="stat-value"><span id="totalFats">0</span>g</div>
+                <div class="stat-goal">Goal: <span id="fatsGoal">67</span>g</div>
+                <div class="progress-bar"><div class="progress-fill" id="fatsProgress"></div></div>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h2 class="section-title">Add Meal</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search food (e.g., chicken, rice, apple)">
+                <button onclick="searchFood()" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <div class="dashboard-section">
+            <h2 class="section-title">Today's Meals</h2>
+            <div id="mealsList" class="meals-list">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goals Modal -->
+    <div id="goalsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Set Your Goals</h2>
+                <span class="modal-close" onclick="closeGoalsModal()">&times;</span>
+            </div>
+            <form onsubmit="saveGoals(event)">
+                <div class="goals-grid">
+                    <div class="goal-input-group">
+                        <label>Daily Calories</label>
+                        <input type="number" id="goalCalories" required min="500" max="5000" placeholder="2000">
+                    </div>
+                    <div class="goal-input-group">
+                        <label>Protein (grams)</label>
+                        <input type="number" id="goalProtein" required min="20" max="500" placeholder="150">
+                    </div>
+                    <div class="goal-input-group">
+                        <label>Carbs (grams)</label>
+                        <input type="number" id="goalCarbs" required min="20" max="800" placeholder="200">
+                    </div>
+                    <div class="goal-input-group">
+                        <label>Fats (grams)</label>
+                        <input type="number" id="goalFats" required min="20" max="300" placeholder="67">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> Save Goals
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/meals.js"></script>
+    <script src="js/common.js"></script>
+    
+    <script>
+        let currentUser = null;
+        let userGoals = { calories: 2000, protein: 150, carbs: 200, fats: 67 };
+        let foodsCache = [];
+        
+        async function initDashboard() {
+            try {
+                currentUser = await requireAuth();
+                if (!currentUser) return;
+                console.log('✅ Logged in:', currentUser.uid);
+                await loadUserProfile();
+                await loadMeals();
+            } catch (error) {
+                console.error('❌ Init:', error);
+            }
+        }
+        
+        async function loadUserProfile() {
+            const profile = await getUserProfile(currentUser.uid);
+            document.getElementById('userName').textContent = profile ? `Welcome, ${profile.name}!` : 'Welcome!';
+            if (profile) {
+                if (profile.calories) userGoals.calories = profile.calories;
+                if (profile.protein) userGoals.protein = profile.protein;
+                if (profile.carbs) userGoals.carbs = profile.carbs;
+                if (profile.fats) userGoals.fats = profile.fats;
+                updateGoalsDisplay();
+            }
+        }
+        
+        function updateGoalsDisplay() {
+            document.getElementById('calorieGoal').textContent = userGoals.calories;
+            document.getElementById('proteinGoal').textContent = userGoals.protein;
+            document.getElementById('carbsGoal').textContent = userGoals.carbs;
+            document.getElementById('fatsGoal').textContent = userGoals.fats;
+        }
+        
+        function openGoalsModal() {
+            document.getElementById('goalCalories').value = userGoals.calories;
+            document.getElementById('goalProtein').value = userGoals.protein;
+            document.getElementById('goalCarbs').value = userGoals.carbs;
+            document.getElementById('goalFats').value = userGoals.fats;
+            document.getElementById('goalsModal').classList.add('active');
+        }
+        
+        function closeGoalsModal() {
+            document.getElementById('goalsModal').classList.remove('active');
+        }
+        
+        async function saveGoals(e) {
+            e.preventDefault();
+            const newGoals = {
+                calories: parseInt(document.getElementById('goalCalories').value),
+                protein: parseInt(document.getElementById('goalProtein').value),
+                carbs: parseInt(document.getElementById('goalCarbs').value),
+                fats: parseInt(document.getElementById('goalFats').value)
+            };
+            try {
+                await db.collection('users').doc(currentUser.uid).update(newGoals);
+                userGoals = newGoals;
+                updateGoalsDisplay();
+                const meals = await getTodayMeals(currentUser.uid);
+                updateTotals(meals);
+                showMessage('Goals saved!', 'success');
+                closeGoalsModal();
+            } catch (error) {
+                console.error('❌ Save:', error);
+                showMessage('Failed to save', 'error');
+            }
+        }
+        
+        async function loadMeals() {
+            try {
+                const meals = await getTodayMeals(currentUser.uid);
+                console.log('✅ Loaded', meals.length, 'meals');
+                const mealsList = document.getElementById('mealsList');
+                if (meals.length === 0) {
+                    mealsList.innerHTML = '<div class="empty-state"><i class="fas fa-utensils"></i><h3>No meals yet</h3><p>Search food above to get started</p></div>';
+                    updateTotals([]);
+                    return;
+                }
+                mealsList.innerHTML = meals.map(m => `
+                    <div class="meal-item">
+                        <div class="meal-info">
+                            <h4>${m.name}</h4>
+                            <p>${Math.round(m.calories)} cal • ${Math.round(m.protein)}g protein • ${Math.round(m.carbs)}g carbs • ${Math.round(m.fats)}g fats</p>
+                        </div>
+                        <button onclick="deleteMealItem('${m.id}')" class="btn btn-danger"><i class="fas fa-trash"></i></button>
+                    </div>
+                `).join('');
+                updateTotals(meals);
+            } catch (error) {
+                console.error('❌ Load:', error);
+                const msg = error.message.includes('index') ? 
+                    'Missing index! Click the link in console to create it.' : error.message;
+                document.getElementById('mealsList').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>${msg}</p></div>`;
+            }
+        }
+        
+        function updateTotals(meals) {
+            const t = calculateTotals(meals);
+            document.getElementById('totalCalories').textContent = Math.round(t.calories);
+            document.getElementById('totalProtein').textContent = Math.round(t.protein);
+            document.getElementById('totalCarbs').textContent = Math.round(t.carbs);
+            document.getElementById('totalFats').textContent = Math.round(t.fats);
+            document.getElementById('calorieProgress').style.width = calculateProgress(t.calories, userGoals.calories) + '%';
+            document.getElementById('proteinProgress').style.width = calculateProgress(t.protein, userGoals.protein) + '%';
+            document.getElementById('carbsProgress').style.width = calculateProgress(t.carbs, userGoals.carbs) + '%';
+            document.getElementById('fatsProgress').style.width = calculateProgress(t.fats, userGoals.fats) + '%';
+        }
+        
+        async function searchFood() {
+            const query = document.getElementById('searchInput').value.trim();
+            const resultsDiv = document.getElementById('searchResults');
+            if (!query || query.length < 2) {
+                showMessage('Enter at least 2 characters', 'error');
+                return;
+            }
+            resultsDiv.classList.add('active');
+            resultsDiv.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Searching...</div>';
+            try {
+                const foods = await searchFoods(query);
+                console.log('✅ Found', foods.length);
+                if (foods.length === 0) {
+                    resultsDiv.innerHTML = '<div class="empty-state" style="padding: 2rem;"><p>No results</p></div>';
+                    return;
+                }
+                foodsCache = foods.slice(0, 15);
+                resultsDiv.innerHTML = foodsCache.map((f, i) => {
+                    const n = formatNutrition(getNutrition(f));
+                    return `<div class="food-item" onclick="addFoodByIndex(${i})">
+                        <h4>${f.description}</h4>
+                        <p>${n.calories} cal • P: ${n.protein}g • C: ${n.carbs}g • F: ${n.fats}g</p>
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                console.error('❌ Search:', error);
+                resultsDiv.innerHTML = `<div class="empty-state" style="padding: 2rem;"><p>${error.message}</p></div>`;
+            }
+        }
+        
+        async function addFoodByIndex(index) {
+            try {
+                const f = foodsCache[index];
+                const n = formatNutrition(getNutrition(f));
+                await saveMeal(currentUser.uid, { name: f.description, calories: n.calories, protein: n.protein, carbs: n.carbs, fats: n.fats });
+                console.log('✅ Added');
+                showMessage('Meal added!', 'success');
+                document.getElementById('searchResults').classList.remove('active');
+                document.getElementById('searchInput').value = '';
+                await loadMeals();
+            } catch (error) {
+                console.error('❌ Add:', error);
+                showMessage(error.message, 'error');
+            }
+        }
+        
+        async function deleteMealItem(id) {
+            if (!confirm('Delete?')) return;
+            try {
+                await deleteMeal(id);
+                showMessage('Deleted', 'success');
+                await loadMeals();
+            } catch (error) {
+                console.error('❌ Delete:', error);
+                showMessage(error.message, 'error');
+            }
+        }
+        
+        document.getElementById('searchInput')?.addEventListener('keypress', e => {
+            if (e.key === 'Enter') searchFood();
+        });
+        
+        document.getElementById('goalsModal').addEventListener('click', e => {
+            if (e.target.id === 'goalsModal') closeGoalsModal();
+        });
+        
+        initDashboard();
+    </script>
+</body>
+</html>
